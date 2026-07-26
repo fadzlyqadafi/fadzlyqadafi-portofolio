@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fadzly Qadafi — Portfolio</title>
+<meta name="description" content="Portfolio Fadzly Qadafi — Mahasiswa Akuntansi Universitas Brawijaya, video editor & graphic designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#570000;
+    --maroon-deep:#3B0000;
+    --maroon-card:#4A0303;
+    --cream:#EBDCC4;
+    --cream-soft:#D8C7A8;
+    --cream-dim:rgba(235,220,196,.62);
+    --gold:#C9A227;
+    --line:rgba(235,220,196,.18);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--maroon);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin:0;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{position:relative;padding:110px 0;}
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:14px;
+    display:block;
+  }
+  .corner-arrow{
+    position:absolute;
+    top:44px; right:28px;
+    width:44px; height:14px;
+    opacity:.55;
+  }
+  .corner-arrow svg{width:100%;height:100%;}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 28px;
+    mix-blend-mode:normal;
+    pointer-events:none;
+  }
+  .nav .name{
+    font-family:'Anton',sans-serif; font-size:15px; letter-spacing:1px;
+    pointer-events:auto;
+  }
+  .nav .cta{
+    pointer-events:auto;
+    border:1px solid var(--line);
+    background:rgba(235,220,196,.06);
+    backdrop-filter:blur(6px);
+    padding:9px 20px;
+    border-radius:100px;
+    font-size:13px;
+    font-weight:600;
+    text-decoration:none;
+    transition:background .2s, border-color .2s;
+  }
+  .nav .cta:hover{background:var(--cream);color:var(--maroon-deep);border-color:var(--cream);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:140px;
+    padding-bottom:60px;
+  }
+  .hero-stage{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    margin:0 auto;
+  }
+  .hero-word{
+    font-size:clamp(64px, 13vw, 168px);
+    line-height:.86;
+    color:var(--cream);
+    text-align:center;
+    white-space:nowrap;
+  }
+  .hero-photo{
+    position:relative;
+    width:clamp(180px, 24vw, 320px);
+    margin:0 -6px;
+    align-self:flex-end;
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));
+  }
+  .hero-name{
+    text-align:center;
+    margin-top:26px;
+    font-size:15px;
+    color:var(--cream-dim);
+    letter-spacing:1px;
+  }
+  .hero-scroll{
+    margin:40px auto 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+  }
+  .hero-scroll .dash{
+    width:28px;height:1px;background:var(--cream-dim);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-photo{
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--maroon-deep);
+  }
+  .about-bio{
+    font-size:18px;
+    color:var(--cream-soft);
+    max-width:56ch;
+    margin-top:18px;
+  }
+  .about-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  .tag{
+    font-size:12.5px;
+    font-weight:600;
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:var(--cream-soft);
+  }
+
+  /* ---------- experience sections ---------- */
+  .exp-layout{
+    display:grid;
+    grid-template-columns:1fr 260px 1fr;
+    gap:22px;
+    align-items:start;
+  }
+  .exp-col{display:flex; flex-direction:column; gap:18px;}
+  .exp-photo{
+    align-self:center;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--maroon-deep);
+    position:sticky;
+    top:120px;
+  }
+  .card{
+    background:var(--cream);
+    color:var(--maroon-deep);
+    border-radius:10px;
+    padding:22px 24px;
+  }
+  .card .date{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:#8C6510;
+    margin-bottom:6px;
+  }
+  .card .role{
+    font-size:16.5px;
+    font-weight:700;
+    margin-bottom:10px;
+    line-height:1.3;
+  }
+  .card p, .card ul{
+    font-size:14.5px;
+    color:#5A3F1C;
+    margin:0;
+  }
+  .card ul{padding-left:18px;}
+  .card li{margin-bottom:4px;}
+
+  .committee-list{display:flex; flex-direction:column; gap:16px;}
+  .crow{
+    display:grid;
+    grid-template-columns:190px 1fr;
+    gap:20px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .crow:last-child{border-bottom:none;}
+  .crow .role{font-size:17px; font-weight:700; margin-bottom:4px;}
+  .crow .date{font-size:12.5px; color:var(--gold); font-weight:600; letter-spacing:.5px;}
+  .crow p{font-size:14.5px; color:var(--cream-soft); margin:6px 0 0;}
+  .committee-layout{display:grid; grid-template-columns:1fr 300px; gap:60px; align-items:start;}
+  .committee-photo{border-radius:12px; overflow:hidden; position:sticky; top:120px;}
+
+  /* ---------- skills / software ---------- */
+  .badge-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  .badge{
+    background:var(--maroon-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:26px 18px;
+    text-align:center;
+  }
+  .badge .ic{
+    width:46px;height:46px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:var(--cream);
+    color:var(--maroon-deep);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .badge .ic svg{width:22px;height:22px;}
+  .badge .lb{font-size:14.5px; font-weight:600;}
+
+  .soft-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:14px;
+  }
+  .soft{
+    aspect-ratio:1;
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-weight:700;
+    font-size:13px;
+    color:#fff;
+  }
+  .soft span{font-size:11px; font-weight:600; opacity:.9;}
+  .soft-mark{font-family:'Anton',sans-serif; font-size:22px; letter-spacing:0;}
+
+  /* ---------- work ---------- */
+  .work-grid{display:flex; flex-direction:column; gap:28px;}
+  .work-card{
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--maroon-deep);
+    border:1px solid var(--line);
+  }
+  .work-card img{width:100%;}
+  .work-cap{
+    padding:16px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13.5px;
+    color:var(--cream-dim);
+  }
+  .work-cap a{
+    color:var(--cream);
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+  }
+
+  /* ---------- contact ---------- */
+  .contact-rows{margin-top:34px; display:flex; flex-direction:column; gap:2px; max-width:520px;}
+  .crow2{
+    display:flex; align-items:center; gap:18px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+  }
+  .crow2 .ic{
+    width:44px;height:44px;flex:none;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .crow2 .ic svg{width:18px;height:18px;}
+  .crow2 .val{font-size:17px; font-weight:500;}
+  .crow2:hover .val{color:var(--gold);}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:90px 0 40px;
+    text-align:center;
+  }
+  .foot-photo{
+    width:220px;
+    margin:0 auto 30px;
+    filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));
+  }
+  .foot-line{
+    font-size:13px;
+    color:var(--cream-dim);
+    margin-top:18px;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .hero-scroll .dash{animation:none;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .about-grid{grid-template-columns:1fr; gap:36px;}
+    .about-photo{width:220px;}
+    .exp-layout{grid-template-columns:1fr; }
+    .exp-photo{position:static; width:200px; order:-1;}
+    .committee-layout{grid-template-columns:1fr;}
+    .committee-photo{position:static; width:220px; order:-1; margin:0 auto 10px;}
+    .badge-grid{grid-template-columns:repeat(2,1fr);}
+    .soft-grid{grid-template-columns:repeat(3,1fr);}
+    .crow{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+  @media (max-width:560px){
+    .soft-grid{grid-template-columns:repeat(2,1fr);}
+    .nav .name{font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="name">Fadzly Qadafi</span>
+  <a class="cta" href="#contact">Kontak</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero wrap" id="top">
+  <div class="hero-stage">
+    <div class="hero-word disp">Portfolio</div>
+    <img class="hero-photo" src="assets/hero.webp" alt="Foto Fadzly Qadafi">
+  </div>
+  <p class="hero-name">Fadzly Qadafi — Video &amp; Graphic Content</p>
+  <div class="hero-scroll"><span class="dash"></span> Scroll</div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="wrap reveal" id="about">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Tentang</span>
+  <div class="about-grid">
+    <div class="about-photo"><img src="assets/about.webp" alt="Fadzly Qadafi bekerja dengan laptop"></div>
+    <div>
+      <h1 style="font-size:clamp(30px,4.4vw,44px)">Fadzly Qadafi</h1>
+      <p class="about-bio">Mahasiswa Akuntansi Universitas Brawijaya yang memiliki minat besar dan pengalaman praktis dalam pembuatan berbagai jenis video. Terbiasa berkolaborasi dalam tim, aktif memproduksi konten di media sosial, serta sangat antusias untuk berkontribusi secara langsung dalam tim produksi film.</p>
+      <div class="about-tags">
+        <span class="tag">Akuntansi — Universitas Brawijaya</span>
+        <span class="tag">Video Editor</span>
+        <span class="tag">Graphic Designer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORGANIZATION EXPERIENCE ============ -->
+<section class="wrap reveal" id="organisasi">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Pengalaman</span>
+  <h2 style="font-size:clamp(30px,5vw,52px); margin-bottom:44px;">Organization experience</h2>
+  <div class="exp-layout">
+    <div class="exp-col">
+      <div class="card">
+        <div class="date">September 2025 – Juni 2026</div>
+        <div class="role">Staff Graphic Design, Digital Creative MRP UB</div>
+        <p>Merancang berbagai materi visual secara terstruktur untuk kebutuhan publikasi dan informasi di media sosial Instagram.</p>
+      </div>
+      <div class="card">
+        <div class="date">Maret 2023 – Maret 2025</div>
+        <div class="role">Sekretaris Umum PR IPM MBS Tarakan, 2 periode</div>
+        <ul>
+          <li>Mengelola administrasi organisasi secara terstruktur</li>
+          <li>Mendukung kelancaran kegiatan internal dan eksternal organisasi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-photo"><img src="assets/org.webp" alt="Fadzly Qadafi mengenakan almamater"></div>
+    <div class="exp-col">
+      <div class="card">
+        <div class="date">2026 – 2027</div>
+        <div class="role">Division Head Multimedia, Digital Creative MRP UB</div>
+        <p>Merancang berbagai materi visual secara terstruktur untuk kebutuhan publikasi dan informasi di media sosial Instagram.</p>
+      </div>
+      <div class="card">
+        <div class="date">Maret 2024 – Maret 2025</div>
+        <div class="role">Media, SMA Muhammadiyah Boarding School Tarakan</div>
+        <p>Mengelola konten media dan visual sekolah secara rutin dan mendukung branding sekolah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMITTEE EXPERIENCE ============ -->
+<section class="wrap reveal" id="kepanitiaan">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Pengalaman</span>
+  <h2 style="font-size:clamp(30px,5vw,52px); margin-bottom:44px;">Committee experience</h2>
+  <div class="committee-layout">
+    <div class="committee-list">
+      <div class="crow">
+        <div><div class="role">Sekretaris</div><div class="date">Maret 2023 – Maret 2025</div></div>
+        <p>Mengelola administrasi kegiatan acara secara terstruktur pada 7 kegiatan selama SMA.</p>
+      </div>
+      <div class="crow">
+        <div><div class="role">Multimedia</div><div class="date">Maret 2023 – Sekarang</div></div>
+        <p>Bertanggung jawab atas publikasi media sosial pada 11 kegiatan selama SMA, dan 5 kegiatan selama kuliah.</p>
+      </div>
+      <div class="crow">
+        <div><div class="role">Editor, Teaser MRP Mengabdi 8</div><div class="date">Juli 2026</div></div>
+        <p>Mengedit video teaser mulai dari pemotongan footage, hingga menyusun visual dan audio.</p>
+      </div>
+      <div class="crow">
+        <div><div class="role">Asisten Koordinator Multimedia, PKKMABA FEB UB</div><div class="date">Juli 2026</div></div>
+        <p>Mendesain materi publikasi dan aset visual serta motion graphic untuk kebutuhan PKKMABA FEB UB.</p>
+      </div>
+      <div class="crow">
+        <div><div class="role">Gaffer, Short Film MRP UB · Teaser Tahfidz Camp · Teaser MRP Mengabdi 8</div><div class="date">2025 – 2026</div></div>
+        <p>Menyiapkan dan mengatur pencahayaan sesuai kebutuhan setiap pengambilan video, serta berkolaborasi dengan Director of Photography.</p>
+      </div>
+    </div>
+    <div class="committee-photo"><img src="assets/committee.webp" alt="Fadzly Qadafi"></div>
+  </div>
+</section>
+
+<!-- ============ SKILL ============ -->
+<section class="wrap reveal" id="skill">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Kemampuan</span>
+  <h2 style="font-size:clamp(30px,5vw,52px); margin-bottom:36px;">Skill</h2>
+  <div class="badge-grid">
+    <div class="badge">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></div>
+      <div class="lb">Editing Video</div>
+    </div>
+    <div class="badge">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+      <div class="lb">Motion Graphic</div>
+    </div>
+    <div class="badge">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+      <div class="lb">Graphic Design</div>
+    </div>
+    <div class="badge">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M9 8h6"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div>
+      <div class="lb">Administrasi</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOFTWARE ============ -->
+<section class="wrap reveal" id="software">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Tools</span>
+  <h2 style="font-size:clamp(30px,5vw,52px); margin-bottom:36px;">Software</h2>
+  <div class="soft-grid">
+    <div class="soft" style="background:#1E1E1E;"><span class="soft-mark">F</span><span>Figma</span></div>
+    <div class="soft" style="background:#1A73C7;"><span class="soft-mark">Ca</span><span>Canva</span></div>
+    <div class="soft" style="background:#161616;"><span class="soft-mark">Cc</span><span>CapCut</span></div>
+    <div class="soft" style="background:#00005B;"><span class="soft-mark">Ae</span><span>After Effects</span></div>
+    <div class="soft" style="background:#00005B;"><span class="soft-mark">Pr</span><span>Premiere Pro</span></div>
+    <div class="soft" style="background:#233238;"><span class="soft-mark">Dr</span><span>DaVinci Resolve</span></div>
+  </div>
+</section>
+
+<!-- ============ MY WORK ============ -->
+<section class="wrap reveal" id="karya">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Karya</span>
+  <h2 style="font-size:clamp(30px,5vw,52px); margin-bottom:36px;">My work</h2>
+  <div class="work-grid">
+    <div class="work-card">
+      <img src="assets/work-instagram.jpg" alt="Cuplikan konten publikasi Instagram: masjidradenpatah.ub, mbs_tarakan, ipmmbs.trk">
+      <div class="work-cap">
+        <span>Publikasi &amp; desain — Instagram</span>
+        <a href="https://instagram.com/qdfadzly" target="_blank" rel="noopener">@qdfadzly ↗</a>
+      </div>
+    </div>
+    <div class="work-card">
+      <img src="assets/work-video.jpg" alt="Cuplikan hasil video editing dengan jumlah penayangan">
+      <div class="work-cap">
+        <span>Editing video — konten reels</span>
+        <a href="https://instagram.com/qdfadzly" target="_blank" rel="noopener">@qdfadzly ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="wrap reveal" id="contact">
+  <div class="corner-arrow">
+    <svg viewBox="0 0 44 14" fill="none"><path d="M0 7H42M42 7L34 1M42 7L34 13" stroke="#EBDCC4" stroke-width="1.4"/></svg>
+  </div>
+  <span class="eyebrow">Hubungi</span>
+  <h2 style="font-size:clamp(34px,6vw,64px);">Let's contact</h2>
+  <div class="contact-rows">
+    <a class="crow2" href="tel:+6281351880608">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="val">0813-5188-0608</span>
+    </a>
+    <a class="crow2" href="https://instagram.com/qdfadzly" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+      <span class="val">qdfadzly</span>
+    </a>
+    <a class="crow2" href="mailto:qadafifadzly@gmail.com">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></span>
+      <span class="val">qadafifadzly@gmail.com</span>
+    </a>
+  </div>
+</section>
+
+<footer class="reveal">
+  <img class="foot-photo" src="assets/thankyou.webp" alt="Fadzly Qadafi mengenakan pakaian adat">
+  <h2 style="font-size:clamp(30px,5vw,52px);">Thank you</h2>
+  <p class="foot-line">Fadzly Qadafi © <span id="year"></span></p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12});
+    els.forEach(el=>io.observe(el));
+  } else {
+    els.forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
